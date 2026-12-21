@@ -60,7 +60,7 @@ fun HomePage() {
         caption("${clock.preset.effort}s work   /   ${clock.preset.rest}s rest", 19, accent)
         if (!running) Row {
             presets.forEach { p ->
-                control(p.label, p == clock.preset) { clock = Interval(p) }
+                control(p.label, p == clock.preset) { clock = clock.selectPreset(p) }
             }
         }
     }

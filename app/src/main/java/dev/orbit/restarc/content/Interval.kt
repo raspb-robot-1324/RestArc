@@ -6,6 +6,7 @@ val presets = listOf(Preset("Quick", 20, 10, 4), Preset("Steady", 45, 15, 6), Pr
 data class Interval(val preset: Preset, val banked: Long = 0, val start: Long? = null) {
     val cycle = (preset.effort + preset.rest) * 1000L
     val total = cycle * preset.rounds - preset.rest * 1000L
+    fun selectPreset(selected: Preset) = if (selected == preset) this else Interval(selected)
     fun elapsed(now: Long) = (banked + (start?.let { now - it } ?: 0L)).coerceIn(0L, total)
     fun toggle(now: Long) = when {
         elapsed(now) == total -> Interval(preset, start = now)
