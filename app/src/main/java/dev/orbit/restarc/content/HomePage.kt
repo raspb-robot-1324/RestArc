@@ -45,13 +45,13 @@ fun HomePage() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically)) {
         caption("REST ARC     /     ROUND ${view.round} OF ${clock.preset.rounds}", 20, accent)
-        caption(if (!running && clock.banked > 0) "Paused" else view.phase, 32)
+        caption(if (clock.paused) "Paused" else view.phase, 32)
         caption("%02d:%02d".format(view.seconds / 60, view.seconds % 60), 88)
         Box(Modifier.width(410.dp).height(9.dp).background(Color(0xff403d55))) {
             Box(Modifier.fillMaxHeight().fillMaxWidth(view.progress).background(accent))
         }
         Row {
-            control(if (done) "Again" else if (running) "Pause" else if (clock.banked > 0) "Resume" else "Start", true) {
+            control(if (done) "Again" else if (running) "Pause" else if (clock.paused) "Resume" else "Start", true) {
                 now = SystemClock.elapsedRealtime()
                 clock = clock.toggle(now)
             }
